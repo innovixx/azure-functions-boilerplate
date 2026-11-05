@@ -1,6 +1,6 @@
 allowBuilds:
   unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@innovixx/eslint-config@3.0.13'
+  - '@innovixx/eslint-config@3.0.13 || 4.0.0-alpha.8'
 onlyBuiltDependencies:
   - unrs-resolver
