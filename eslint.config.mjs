@@ -4,12 +4,4 @@ import typescriptConfig from '@innovixx/eslint-config/config/configs/typescript/
 export default [
 	baseConfig,
 	typescriptConfig,
-	{
-		files: ['eslint.config.mjs'],
-		languageOptions: {
-			parserOptions: {
-				project: null,
-			},
-		},
-	},
 ];

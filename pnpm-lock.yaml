@@ -13,8 +13,8 @@ importers:
         version: 4.17.0
     devDependencies:
       '@innovixx/eslint-config':
-        specifier: ^4.0.0-alpha.8
-        version: 4.0.0-alpha.8(@types/node@26.6.5)(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(graphql@16.14.2)(supports-color@10.2.2)(typescript@6.0.3)
+        specifier: ^4.0.0
+        version: 4.0.0(@types/node@26.6.5)(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(graphql@16.14.2)(supports-color@10.2.2)(typescript@6.0.3)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.5
@@ -411,8 +411,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@innovixx/eslint-config@4.0.0-alpha.8':
-    resolution: {integrity: sha512-jXrWHPvOQnwQkDc94xOIRQ/0sQLlBX0FiWsfqRmHDzw+zXyzKntJufjPw2wui23zN6CvwcTgIaJIDDlqdKh30Q==}
+  '@innovixx/eslint-config@4.0.0':
+    resolution: {integrity: sha512-GvVDP7PKJ2nGJjtjM6XGbKFqaveFsvSXRJRhMhZD7qlvlzPKbW/bk27Yk3+kHu4VsuS9dVcqc+pds1YgOpjjRw==}
     peerDependencies:
       eslint: ^10.14.0
       graphql: ^16
@@ -2718,7 +2718,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@innovixx/eslint-config@4.0.0-alpha.8(@types/node@26.6.5)(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(graphql@16.14.2)(supports-color@10.2.2)(typescript@6.0.3)':
+  '@innovixx/eslint-config@4.0.0(@types/node@26.6.5)(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(graphql@16.14.2)(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@eslint-react/eslint-plugin': 5.28.8(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@eslint-react/kit': 5.28.8(eslint@10.14.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
