@@ -1,0 +1,114 @@
+name: Build and deploy to Azure Function
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-22.04
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '24'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Add GitHub Package Registry token
+        run: |
+          pnpm config set //npm.pkg.github.com/:_authToken ${{ secrets.GH_PACKAGES_TOKEN }}
+
+      - name: Write .env file
+        run: |
+          echo "NODE_ENV=production" > .env
+          echo "APP_ENV=production" >> .env
+
+      - name: Install dependencies and build
+        run: |
+          pnpm --config.node-linker=hoisted i
+          pnpm build
+          pnpm --config.node-linker=hoisted prune --prod
+      
+      - name: zip artifact
+        run: |
+          zip -rq --symlinks ./artifact.zip package.json dist .env node_modules host.json
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifact
+          path: artifact.zip
+
+  provision:
+    name: Provision
+    runs-on: ubuntu-22.04
+    needs:
+      - build
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Get project code
+        id: projectCode
+        env:
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+        run: |
+          code=$(printf '%s' "$REPOSITORY_NAME" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9' | cut -c1-4)
+          echo "code=${code}" >> "$GITHUB_OUTPUT"
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy Resources with Bicep
+        uses: azure/arm-deploy@v1
+        with:
+          subscriptionId: ${{ fromJSON(secrets.AZURE_CREDENTIALS).subscriptionId }}
+          resourceGroupName: ${{ vars.AZURE_RESOURCE_GROUP }}
+          template: .github/workflows/azure-resources.bicep
+          parameters: >-
+            location=uksouth
+            code=${{ steps.projectCode.outputs.code }}
+            name=${{ github.event.repository.name }}
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-22.04
+    needs: 
+      - build
+      - provision
+    environment: 
+      name: production
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+
+    steps:
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: artifact
+
+      - name: Deploy to Azure Function
+        id: fa
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ github.event.repository.name }}
+          package: './artifact.zip'
+          slot-name: 'production'
+          sku: 'flexconsumption'
