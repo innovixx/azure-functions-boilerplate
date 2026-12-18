@@ -34,5 +34,5 @@
 			"bash -c tsc"
 		]
 	},
-	"main": "dist/src/functions/**/*.js"
+	"main": "dist/functions/**/*.js"
 }
